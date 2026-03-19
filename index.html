@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>8-Bit Parallax Background</title>
+    <style>
+        :root {
+            --sky-blue: #5C94FC;
+            --grass-green: #00A800;
+            --dirt-brown: #BCB800;
+            --cloud-white: #FFFFFF;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: var(--sky-blue);
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        /* Contenitore principale Parallax */
+        .parallax-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+        }
+
+        .layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 200%; /* Larghezza doppia per permettere il loop dell'animazione */
+            height: 100%;
+            background-repeat: repeat-x;
+            background-position: bottom;
+            will-change: transform;
+        }
+
+        /* Livello 1: Nuvole (Lontane - Lente) */
+        .clouds {
+            background-image: 
+                radial-gradient(circle at 20px 20px, var(--cloud-white) 15px, transparent 0),
+                radial-gradient(circle at 40px 10px, var(--cloud-white) 20px, transparent 0),
+                radial-gradient(circle at 60px 25px, var(--cloud-white) 15px, transparent 0);
+            background-size: 200px 100px;
+            height: 30%;
+            top: 10%;
+            opacity: 0.8;
+            animation: move-background 60s linear infinite;
+        }
+
+        /* Livello 2: Montagne/Colline distanti */
+        .hills {
+            background: radial-gradient(circle at 50% 100%, #48D048 0%, #48D048 50%, transparent 50%);
+            background-size: 300px 150px;
+            height: 150px;
+            bottom: 60px;
+            animation: move-background 30s linear infinite;
+        }
+
+        /* Livello 3: Terreno (Vicino - Veloce) */
+        .ground {
+            height: 60px;
+            bottom: 0;
+            background: 
+                linear-gradient(var(--grass-green) 15px, var(--dirt-brown) 15px);
+            background-size: 100% 60px;
+            z-index: 10;
+            animation: move-background 10s linear infinite;
+        }
+
+        /* Livello 4: Dettagli Erba (Pixel Art Style) */
+        .grass-detail {
+            height: 75px;
+            bottom: 0;
+            background-image: linear-gradient(90deg, #000 2px, transparent 2px);
+            background-size: 40px 100%;
+            opacity: 0.1;
+            z-index: 11;
+            animation: move-background 5s linear infinite;
+        }
+
+        /* Animazione di scorrimento */
+        @keyframes move-background {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        /* Overlay Testo */
+        .content {
+            position: relative;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: white;
+            text-shadow: 4px 4px 0px #000;
+            text-align: center;
+        }
+
+        h1 { font-size: 3rem; margin-bottom: 10px; }
+        p { font-size: 1.2rem; background: rgba(0,0,0,0.3); padding: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="parallax-container">
+        <div class="layer clouds"></div>
+        <div class="layer hills"></div>
+        <div class="layer ground"></div>
+        <div class="layer grass-detail"></div>
+
+        <div class="content">
+            <h1>LEVEL 1-1</h1>
+            <p>Sfondo 8-Bit Interattivo per WordPress</p>
+        </div>
+    </div>
+
+</body>
+</html>
+
